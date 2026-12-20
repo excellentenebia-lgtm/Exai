@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
-const MySQLStore = require('connect-mysql2')(session);
+const MySQLStore = require('express-mysql-session')(session);
 const mysql = require('mysql2/promise');
 const helmet = require('helmet');
 const path = require('path');
@@ -36,13 +36,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(session({
   key: 'exai.sid',
   secret: process.env.SESSION_SECRET,
-  store: new MySQLStore({ config: {
+  store: new MySQLStore({
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME
-  }}),
+  }),
   resave: false,
   saveUninitialized: false,
   cookie: {
